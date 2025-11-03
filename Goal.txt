@@ -1,0 +1,22 @@
+Objective: A muscle is composed of several motor units (groups of muscle fibers that
+are controlled by the same spinal motor neuron). The electromyographic (EMG) signal
+detected by surface electrodes is the effect of the joint activation of several motor units.
+The motor units are not activated independently, but follow a precise sequence (size
+principle). First, the motor units that correspond to the smallest, slowest and most
+fatigue-resistant muscle fibers are activated. Then the faster and more fatiguable ones.
+Starting from an EMG signal (single-channel) we want to detect the activation sequence
+of a certain number of motor units and verify the validity of the size principle.
+Method:
+- Identify the motor unit spikes in the raw EMG signal and extract the individual time
+courses of the motor unit spikes.
+- Use PCA to explore the dataset structure
+- Use Cluster analysis (to identify individual motor units) using k-means or Gaussian
+mixtures. Identify the optimal cluster number.
+- Compare the performance of the two methods.
+Bonus: The data available are in fact multi-electrode, i.e. at any moment the activity is
+detected by several electrodes simultaneously. A certain motor unit can be sensed by a
+single electrode or by multiple electrodes. Therefore, using a multi-electrode signal the
+total number of motor units detected is higher. Repeat the analysis by taking into
+account the multi-electrode data and compare the results with the single-electrode case.
+Data: http://www.emglab.net/emglab/Signals/signals.php. The signal to choose is
+multi-electrode, with trapezoidal contraction.
